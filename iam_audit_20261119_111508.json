@@ -1,0 +1,118 @@
+{
+  "account_id": "123456789012",
+  "source": "Demo data (synthetic; not a real AWS account)",
+  "scanned_at": "2026-11-19T11:15:08.550919+00:00",
+  "user_count": 4,
+  "role_count": 1,
+  "finding_count": 11,
+  "severity_counts": {
+    "Critical": 1,
+    "High": 5,
+    "Medium": 4,
+    "Low": 1,
+    "Info": 0
+  },
+  "risk_score": 38,
+  "risk_label": "Critical risk",
+  "findings": [
+    {
+      "rule_id": "IAM003",
+      "severity": "Critical",
+      "title": "AdministratorAccess policy attached",
+      "identity": "admin-demo",
+      "identity_type": "User",
+      "details": "The user has the AWS managed AdministratorAccess policy attached.",
+      "recommendation": "Replace broad administrative access with a narrowly scoped role or policy."
+    },
+    {
+      "rule_id": "IAM004",
+      "severity": "High",
+      "title": "User has no MFA device",
+      "identity": "admin-demo",
+      "identity_type": "User",
+      "details": "No MFA device is registered for this IAM user.",
+      "recommendation": "Enable MFA, prioritising privileged and human interactive accounts."
+    },
+    {
+      "rule_id": "IAM002",
+      "severity": "High",
+      "title": "Wildcard resource scope",
+      "identity": "app-runtime-role",
+      "identity_type": "Role",
+      "details": "RuntimePolicy, statement 1, allows access to Resource '*'.",
+      "recommendation": "Restrict the policy to specific resource ARNs where supported."
+    },
+    {
+      "rule_id": "IAM002",
+      "severity": "High",
+      "title": "Wildcard resource scope",
+      "identity": "developer-demo",
+      "identity_type": "User",
+      "details": "CustomDeployPolicy, statement 1, allows access to Resource '*'.",
+      "recommendation": "Restrict the policy to specific resource ARNs where supported."
+    },
+    {
+      "rule_id": "IAM007",
+      "severity": "High",
+      "title": "Sensitive IAM or role-management action",
+      "identity": "developer-demo",
+      "identity_type": "User",
+      "details": "CustomDeployPolicy, statement 1, includes potentially sensitive actions: iam:PassRole, iam:CreateAccessKey.",
+      "recommendation": "Review whether these actions are necessary and constrain them by resource and conditions."
+    },
+    {
+      "rule_id": "IAM004",
+      "severity": "High",
+      "title": "User has no MFA device",
+      "identity": "inactive-user",
+      "identity_type": "User",
+      "details": "No MFA device is registered for this IAM user.",
+      "recommendation": "Enable MFA, prioritising privileged and human interactive accounts."
+    },
+    {
+      "rule_id": "IAM008",
+      "severity": "Medium",
+      "title": "Access key is older than policy threshold",
+      "identity": "admin-demo",
+      "identity_type": "User",
+      "details": "Access key DEMOACCESSKEY0001 was created 160 days ago.",
+      "recommendation": "Review usage and rotate the key using a controlled, zero-downtime process."
+    },
+    {
+      "rule_id": "IAM010",
+      "severity": "Medium",
+      "title": "Access key appears unused",
+      "identity": "admin-demo",
+      "identity_type": "User",
+      "details": "Access key DEMOACCESSKEY0001 was last used 120 days ago.",
+      "recommendation": "Confirm ownership and workload dependency, then rotate or deactivate through change control."
+    },
+    {
+      "rule_id": "IAM009",
+      "severity": "Medium",
+      "title": "Active access key has no recorded use",
+      "identity": "developer-demo",
+      "identity_type": "User",
+      "details": "Access key DEMOACCESSKEY0002 has no recorded last-used timestamp.",
+      "recommendation": "Confirm whether the key is required; deactivate only after validating dependent workloads."
+    },
+    {
+      "rule_id": "IAM006",
+      "severity": "Medium",
+      "title": "Console account appears inactive",
+      "identity": "inactive-user",
+      "identity_type": "User",
+      "details": "Last console password use was 180 days ago.",
+      "recommendation": "Confirm ownership and business need; disable or remove access if no longer required."
+    },
+    {
+      "rule_id": "IAM005",
+      "severity": "Low",
+      "title": "Inactive access key exists",
+      "identity": "inactive-user",
+      "identity_type": "User",
+      "details": "Access key DEMOACCESSKEY0003 is marked Inactive.",
+      "recommendation": "Verify it is no longer needed and delete it through an approved change process."
+    }
+  ]
+}
